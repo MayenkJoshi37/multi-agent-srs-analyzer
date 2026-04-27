@@ -1,0 +1,45 @@
+Software Requirements Specification (SRS)
+
+1. Introduction
+
+1.1 Purpose
+This document describes the basic requirements for a Simple Task Manager System.
+
+1.2 Scope
+The system allows users to manage personal tasks through a web interface.
+
+2. Overall Description
+
+2.1 Product Functions
+The system allows users to create, view, update, and delete tasks.
+
+2.2 User Classes
+User – A person who manages personal tasks.
+
+2.3 Operating Environment
+
+* Web browser
+* Backend server running Python
+* Relational database
+
+3. Functional Requirements
+
+FR1: The system shall allow users to create a new task.
+FR2: The system shall allow users to view all existing tasks.
+FR3: The system shall allow users to update task details.
+FR4: The system shall allow users to delete a task.
+
+4. Non-Functional Requirements
+
+NFR1 (Performance): The system should respond within 2 seconds.
+NFR2 (Usability): The interface should be simple and easy to use.
+NFR3 (Reliability): The system should be available most of the time.
+
+5. External Interface Requirements
+
+User Interface:
+A simple web page with a form to add tasks and a list showing existing tasks.
+
+6. Other Requirements
+
+The system should maintain logs for task operations.

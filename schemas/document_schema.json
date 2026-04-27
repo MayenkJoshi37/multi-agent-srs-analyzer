@@ -1,0 +1,42 @@
+{
+  "type": "object",
+  "properties": {
+    "project_overview": {
+      "type": "string"
+    },
+    "functional_requirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "non_functional_requirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "use_cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "actor": { "type": "string" },
+          "steps": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "architecture_decisions": {
+      "type": "string"
+    },
+    "technology_stack": {
+      "type": "string"
+    },
+    "project_plan": {
+      "type": "string"
+    },
+    "risks_and_missing_requirements": {
+      "type": "string"
+    }
+  }
+}

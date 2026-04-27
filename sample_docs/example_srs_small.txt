@@ -1,0 +1,7 @@
+A small neighborhood clinic wants a simple digital system to help manage patient appointments. Currently, appointments are handled manually through phone calls, which often leads to scheduling mistakes and long wait times for patients. The clinic wants an online solution that allows patients to book appointments easily.
+
+Patients should be able to open a web page from their phone or computer and view available doctors and their time slots. After selecting a doctor and a suitable time, the patient should be able to confirm the booking and receive a confirmation message. Patients should also be able to see their upcoming appointments and cancel them if needed so that the time slot becomes available again.
+
+Clinic staff should have access to a basic administrative panel where they can manage doctor schedules and view the list of appointments for the day. They should be able to add or remove doctors and modify available time slots.
+
+The clinic would also like the system to remind patients about their appointments before the scheduled time. Since multiple staff members may use the system, it should handle several users at the same time without slowing down. The system should be reliable, easy to use for non-technical staff, and accessible through standard web browsers without requiring additional software.

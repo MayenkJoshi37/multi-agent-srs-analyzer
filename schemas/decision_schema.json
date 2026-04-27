@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "properties": {
+    "clean_requirements": {
+      "type": "array"
+    },
+    "use_cases": {
+      "type": "array"
+    },
+    "acceptance_criteria": {
+      "type": "array"
+    },
+    "architecture": {
+      "type": "object",
+      "properties": {
+        "system_architecture": { "type": "string" },
+        "backend_framework": { "type": "string" },
+        "frontend_framework": { "type": "string" },
+        "database": { "type": "string" },
+        "cache": { "type": "string" },
+        "cloud_provider": { "type": "string" },
+        "deployment": { "type": "string" }
+      }
+    },
+    "project_management": {
+      "type": "object",
+      "properties": {
+        "methodology": { "type": "string" },
+        "sprint_duration": { "type": "string" },
+        "number_of_sprints": { "type": "integer" },
+        "team_structure": {
+          "type": "object",
+          "properties": {
+            "backend": { "type": "integer" },
+            "frontend": { "type": "integer" },
+            "devops": { "type": "integer" }
+          }
+        },
+        "story_points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "task": { "type": "string" },
+              "points": { "type": "integer" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": ["clean_requirements", "use_cases", "acceptance_criteria", "architecture", "project_management"]
+}
