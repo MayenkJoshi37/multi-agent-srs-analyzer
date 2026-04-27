@@ -231,6 +231,7 @@ def markdown_to_pdf(text, output_file="outputs/final_report.pdf"):
 
     # ---------- DIAGRAMS ----------
     arch_path = "outputs/diagrams/architecture.png"
+    
     if os.path.exists(arch_path):
         story.append(Spacer(1, 20))
         story.append(Paragraph("System Architecture Diagram", h1))

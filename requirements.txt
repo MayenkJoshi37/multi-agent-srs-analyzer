@@ -13,6 +13,4 @@ jsonschema
 langchain-text-splitters
 litellm
 markdown
-pdfkit
-pillow
 graphviz
