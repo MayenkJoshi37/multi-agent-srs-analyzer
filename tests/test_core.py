@@ -41,8 +41,15 @@ def test_schema_files_are_valid_json():
         assert "type" in data or "$schema" in data or "properties" in data
 
 
-def test_validate_against_schema_reports_missing_fields():
+def test_validate_against_schema_reports_invalid_and_accepts_valid():
     extractor_schema = SCHEMAS_DIR / "extractor_schema.json"
-    ok, errors = validate_against_schema({}, str(extractor_schema))
+    ok, errors = validate_against_schema({"functional_requirements": [{}]}, str(extractor_schema))
     assert ok is False
     assert len(errors) > 0
+
+    ok_valid, valid_errors = validate_against_schema(
+        {"actors": ["User"], "functional_requirements": [{"id": "FR-1", "description": "Sign in"}]},
+        str(extractor_schema),
+    )
+    assert ok_valid is True
+    assert valid_errors == []
