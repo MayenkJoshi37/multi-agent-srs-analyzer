@@ -1,0 +1,43 @@
+import json
+from pathlib import Path
+
+from tools.json_validator import validate_against_schema, validate_json
+
+
+SCHEMAS_DIR = Path(__file__).resolve().parent.parent / "schemas"
+
+
+def test_validate_json_strips_markdown_fences():
+    raw = '```json\n{"ok": true, "items": [1, 2]}\n```'
+    ok, parsed = validate_json(raw)
+    assert ok is True
+    assert parsed == {"ok": True, "items": [1, 2]}
+
+
+def test_validate_json_extracts_embedded_object():
+    raw = 'Here is the result:\n{"functional_requirements": []}\nDone.'
+    ok, parsed = validate_json(raw)
+    assert ok is True
+    assert parsed == {"functional_requirements": []}
+
+
+def test_validate_json_rejects_invalid_input():
+    ok, err = validate_json("not valid json at all")
+    assert ok is False
+    assert isinstance(err, str)
+
+
+def test_schema_files_are_valid_json():
+    schema_files = list(SCHEMAS_DIR.glob("*.json"))
+    assert len(schema_files) >= 4
+    for path in schema_files:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        assert isinstance(data, dict)
+        assert "type" in data or "$schema" in data or "properties" in data
+
+
+def test_validate_against_schema_reports_missing_fields():
+    extractor_schema = SCHEMAS_DIR / "extractor_schema.json"
+    ok, errors = validate_against_schema({}, str(extractor_schema))
+    assert ok is False
+    assert len(errors) > 0

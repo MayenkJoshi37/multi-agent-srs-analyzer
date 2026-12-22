@@ -432,4 +432,4 @@ That makes the workflow easier to inspect, validate, and extend while keeping th
 
 ## License
 
-Add an appropriate license before publishing the project publicly.
+[MIT](LICENSE)
