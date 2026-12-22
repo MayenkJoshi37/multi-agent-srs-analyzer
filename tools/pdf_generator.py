@@ -1,3 +1,4 @@
+from pathlib import Path
 import re
 import os
 from reportlab.lib import colors
@@ -17,7 +18,6 @@ from reportlab.platypus import (
 from reportlab.lib.utils import ImageReader
 
 
-# ---------------- HEADER / FOOTER ----------------
 def add_header_footer(canvas_obj, doc):
     canvas_obj.saveState()
     canvas_obj.setFont("Helvetica", 8)
@@ -30,7 +30,6 @@ def add_header_footer(canvas_obj, doc):
     canvas_obj.restoreState()
 
 
-# ---------------- IMAGE FIX (NO STRETCH) ----------------
 def get_image(path, max_width=400, max_height=250):
     img = ImageReader(path)
     iw, ih = img.getSize()
@@ -49,7 +48,6 @@ def get_image(path, max_width=400, max_height=250):
 
     return img_obj
 
-# ---------------- TABLE ----------------
 def create_table(data):
     table = Table(data, hAlign="LEFT")
 
@@ -71,7 +69,7 @@ def parse_markdown_table(lines):
         if "|" in line:
             row = [cell.strip() for cell in line.split("|") if cell.strip()]
 
-            # ❌ skip separator rows like ------
+            # Skip markdown separator rows like |---|---|
             if all(set(cell) <= {"-"} for cell in row):
                 continue
 
@@ -80,12 +78,10 @@ def parse_markdown_table(lines):
     return data
 
 
-# ---------------- MAIN ----------------
 def markdown_to_pdf(text, output_file="outputs/final_report.pdf"):
-
+    Path(output_file).parent.mkdir(parents=True, exist_ok=True)
     styles = getSampleStyleSheet()
 
-    # ---------- STYLES ----------
     h1 = ParagraphStyle(
         name="H1",
         parent=styles["Heading1"],

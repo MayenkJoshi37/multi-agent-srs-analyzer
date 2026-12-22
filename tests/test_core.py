@@ -2,14 +2,17 @@ import json
 from pathlib import Path
 import sys
 
+import pytest
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+from tools.document_parser import parse_file, parse_multiple_files
 from tools.json_validator import validate_against_schema, validate_json
 
-
-SCHEMAS_DIR = Path(__file__).resolve().parent.parent / "schemas"
+SCHEMAS_DIR = ROOT_DIR / "schemas"
+SAMPLE_DOC = ROOT_DIR / "sample_docs" / "example_srs_brief.txt"
 
 
 def test_validate_json_strips_markdown_fences():
@@ -53,3 +56,15 @@ def test_validate_against_schema_reports_invalid_and_accepts_valid():
     )
     assert ok_valid is True
     assert valid_errors == []
+
+
+def test_parse_sample_srs_document_and_reject_unknown_ext(tmp_path):
+    content = parse_file(str(SAMPLE_DOC))
+    assert len(content.strip()) > 20
+    combined = parse_multiple_files([str(SAMPLE_DOC)])
+    assert content.strip() in combined
+
+    bad = tmp_path / "notes.csv"
+    bad.write_text("a,b", encoding="utf-8")
+    with pytest.raises(ValueError):
+        parse_file(str(bad))
